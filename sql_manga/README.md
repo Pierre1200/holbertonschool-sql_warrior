@@ -44,3 +44,4 @@ tâche de mise à jour.
 | Fichier | Objet |
 | --- | --- |
 | `task_1.sql` | Mangas (numéro, titre, prix de base, année) triés par titre |
+| `task_2.sql` | Mangas sortis à partir de 2010 (titre, année, prix de base) triés par année |

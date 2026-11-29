@@ -83,6 +83,12 @@ Liste les tables de la base courante.
 Liste les colonnes d'une table avec leur type. À consulter avant d'écrire
 une requête, pour reprendre les noms exacts plutôt que ceux de l'énoncé.
 
+### `WHERE <condition>`
+Ne garde que les lignes pour lesquelles la condition est vraie. Se place
+après `FROM` et avant `ORDER BY`. Opérateurs de comparaison : `=`, `<>`
+(différent), `<`, `<=`, `>`, `>=`.
+`SELECT titre FROM mangas WHERE annee >= 2010;`
+
 ### `AS <alias>`
 Renomme une colonne du résultat (`COUNT(*) AS nb_clients`) ou une table
 (`FROM clients AS c`, souvent écrit `FROM clients c`).
@@ -113,3 +119,21 @@ la requête doit employer le nom défini dans le DDL (`num_manga`, `annee`).
 Un nom inexistant provoque
 `ERROR 1054 (42S22): Unknown column 'numero' in 'field list'`.
 Vérifier avec `SHOW COLUMNS FROM <table>;`.
+
+### « À partir de » : `>=`, pas `>`
+« À partir de 2010 » inclut 2010 : `annee >= 2010`. Avec `annee > 2010`, le
+tome 2 de *L’Attaque des Titans* (2010) disparaît et le résultat passe de 5 à
+4 lignes.
+
+### Majuscules : ce qui compte et ce qui ne compte pas
+Mesuré sur le serveur MySQL 8.0 du projet :
+
+| Élément | Sensible à la casse ? | Exemple |
+| --- | --- | --- |
+| Mots-clés (`SELECT`, `WHERE`…) | non | `select` = `SELECT` = `SeLeCt` |
+| Noms de colonnes | non | `ANNEE` = `annee` |
+| Noms de tables | **oui** (sous Linux) | `MANGAS` → `ERROR 1146` |
+| Comparaison de textes | non (collation `_ci`) | `'naruto - tome 1'` trouve `Naruto - Tome 1` |
+
+Écrire les mots-clés en majuscules est une convention de lisibilité : on
+distingue d'un coup d'œil la structure de la requête des noms de la base.
