@@ -79,6 +79,10 @@ Sélectionne la base sur laquelle portent les requêtes suivantes.
 ### `SHOW TABLES;`
 Liste les tables de la base courante.
 
+### `SHOW COLUMNS FROM <table>;`
+Liste les colonnes d'une table avec leur type. À consulter avant d'écrire
+une requête, pour reprendre les noms exacts plutôt que ceux de l'énoncé.
+
 ### `AS <alias>`
 Renomme une colonne du résultat (`COUNT(*) AS nb_clients`) ou une table
 (`FROM clients AS c`, souvent écrit `FROM clients c`).
@@ -102,3 +106,10 @@ c'est pire : les accents sont enregistrés corrompus dans la base.
 En mode non interactif, `mysql` affiche le nom de chaque colonne au-dessus de
 sa valeur. Un `SELECT 'Tables créées :';` sans alias prend ce texte comme nom
 de colonne : la ligne sort donc deux fois. Un alias (`AS message`) l'évite.
+
+### Nom de colonne tiré de l'énoncé
+L'énoncé décrit les colonnes en français courant (« numéro », « année ») ;
+la requête doit employer le nom défini dans le DDL (`num_manga`, `annee`).
+Un nom inexistant provoque
+`ERROR 1054 (42S22): Unknown column 'numero' in 'field list'`.
+Vérifier avec `SHOW COLUMNS FROM <table>;`.

@@ -38,3 +38,9 @@ tâche de mise à jour.
 ```bash
 ./scripts/run-sql.sh sql_manga/task_1.sql tp_manga
 ```
+
+## Tâches
+
+| Fichier | Objet |
+| --- | --- |
+| `task_1.sql` | Mangas (numéro, titre, prix de base, année) triés par titre |
