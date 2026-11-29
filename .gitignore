@@ -1,0 +1,8 @@
+# Variables d'environnement réelles (secrets)
+.env
+
+# Export binaire de l'aide-mémoire, régénéré depuis docs/cheatsheet.md
+docs/cheatsheet.pdf
+
+# Métadonnées du Finder macOS
+.DS_Store
