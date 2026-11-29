@@ -18,4 +18,5 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | `ROUND(..., 2)` sur les montants | Valeurs brutes | Lisibilité, préconisé par l'énoncé. |
 | `SELECT` de contrôle avant tout `UPDATE` ou `DELETE` | Exécution directe | Délimiter les lignes touchées avant une modification sans retour arrière. |
 | Hook versionné dans `.githooks/`, activé par `core.hooksPath` | Hook local dans `.git/hooks/` | Partagé avec le dépôt ; activation à refaire après chaque clone. |
-| Commit vide d'amorçage sur `main` | Premier commit de contenu sur `main` | `dev` doit partir de `main` ; aucun contenu n'arrive sur `main` sans Pull Request. |
+| Branche unique `main`, commits directs, sans Pull Request ni intégration continue | Branches `dev` et par fonctionnalité, Pull Requests, protections GitHub | Projet scolaire au livrable unique, évalué par correcteur automatique : aucune recette séparée à alimenter. |
+| Commit vide initial conservé sur `main` | Réécriture de l'historique pour le retirer | Une branche contenant ce commit est déjà publiée ; il n'a aucun effet sur le contenu. |

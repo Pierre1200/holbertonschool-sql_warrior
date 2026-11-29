@@ -34,11 +34,27 @@ Indique à Git où chercher les hooks. Le réglage est local au clone : à refai
 après chaque `git clone`.
 
 ### `git commit --allow-empty -m "..."`
-Crée un commit sans aucun fichier. Sert à amorcer `main` pour en faire partir
-`dev`.
+Crée un commit sans aucun fichier. Sert à donner un premier commit à une
+branche encore vide.
 
 ### `git switch -c <branche> <départ>`
 Crée une branche à partir de `<départ>` et s'y place.
+
+### `git merge --ff-only <branche>`
+Intègre `<branche>` dans la branche courante uniquement par avance rapide
+(*fast-forward*) : l'étiquette de la branche courante avance jusqu'au dernier
+commit, sans commit de fusion et sans changer les identifiants. Échoue si les
+deux branches ont divergé, au lieu de fusionner en silence.
+
+### `git merge-base --is-ancestor <commit> <branche>`
+Réussit (code retour 0) si `<commit>` fait partie de l'historique de
+`<branche>`. À lancer avant de supprimer une branche pour prouver que rien ne
+sera perdu.
+
+### `git branch -d <branche>` / `git branch -D <branche>`
+Supprime une branche locale. `-d` refuse si la branche contient des commits
+absents de sa copie distante ou de la branche courante ; `-D` force. Réserver
+`-D` au cas où `merge-base --is-ancestor` a confirmé que tout est conservé.
 
 ### `.git/info/exclude`
 Même syntaxe que `.gitignore`, mais propre au clone et jamais versionné. Pour
