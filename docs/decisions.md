@@ -4,6 +4,8 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 
 | Choix | Alternative écartée | Motif |
 | --- | --- | --- |
+| Dépôt `holbertonschool-sql_warrior`, dossier `sql_manga`, fichiers `task_N.sql` | Nommage propre au projet (kebab-case, `sql/queries/`) | Emplacement imposé par l'énoncé : le correcteur automatique cherche ces chemins exacts. |
+| Outillage commun (Docker, script, hook) à la racine, contenu du TP dans `sql_manga/` | Tout dans `sql_manga/` | Le dépôt regroupe des projets SQL par dossier ; le serveur MySQL et le hook valent pour tout le dépôt. |
 | MySQL 8.0 dans Docker Compose | Installation Homebrew `mysql@8.0` ; `apt` dans une machine virtuelle | Version figée, rien d'installé dans macOS, base supprimée et recréée en deux commandes. |
 | phpMyAdmin inclus | Ligne de commande seule | Contrôle visuel des tables et des résultats, proposé par l'énoncé. |
 | MySQL sans port publié sur l'hôte | Publier le port 3306 | Tous les accès passent par `docker compose exec` ; aucun service exposé inutilement. |
@@ -12,7 +14,6 @@ Une ligne par arbitrage : le choix retenu, l'alternative écartée, le motif.
 | Script unique `scripts/run-sql.sh` | Commandes `docker compose exec` tapées à la main | Commande longue et sujette aux erreurs ; le mot de passe est lu dans le conteneur, jamais sur l'hôte. |
 | `--default-character-set=utf8mb4` forcé côté client | Jeu de caractères par défaut du client | Le client du conteneur utilise `latin1` par défaut : accents corrompus à l'affichage et à l'insertion (constaté : `Chlo�`). |
 | Noms des scripts fournis conservés | Renommage selon la convention du projet | Conformité avec l'énoncé et le rendu attendu. |
-| Un fichier par exercice dans `sql/queries/` | Un fichier unique de réponses | Exécution isolée, relecture et présentation orale ciblées. |
 | Noms de tables en minuscules dans les requêtes | Casse de l'énoncé (`Clients`, `Factures`) | `lower_case_table_names` vaut 0 sous Linux : `Clients` et `clients` sont deux noms distincts. |
 | `ROUND(..., 2)` sur les montants | Valeurs brutes | Lisibilité, préconisé par l'énoncé. |
 | `SELECT` de contrôle avant tout `UPDATE` ou `DELETE` | Exécution directe | Délimiter les lignes touchées avant une modification sans retour arrière. |
